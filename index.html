@@ -51,7 +51,101 @@ $("printIdCard").onclick=()=>{
     visibility: visible !important;
   }
 
-  #libraryIdCard {
+ 
+#libraryIdCard {
+  display: grid !important;
+  grid-template-columns: 90px 1fr 85px !important;
+  grid-template-rows: auto auto auto auto auto auto auto !important;
+  gap: 3px !important;
+  align-items: center !important;
+  text-align: left !important;
+
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+
+  width: 85.6mm !important;
+  height: 54mm !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 3mm !important;
+  background: #f7f8ef !important;
+  border: 1px solid #66743b !important;
+  color: #26301b !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+#libraryIdCard > h3:first-child {
+  grid-column: 1 / 4 !important;
+  grid-row: 1 !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+#libraryIdCard > p:first-of-type {
+  grid-column: 1 / 4 !important;
+  grid-row: 2 !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+#libraryIdCard > div:first-of-type {
+  grid-column: 1 !important;
+  grid-row: 3 / 8 !important;
+}
+
+#idCardPhoto {
+  width: 75px !important;
+  height: 75px !important;
+  object-fit: cover !important;
+}
+
+#libraryIdCard > h3:nth-of-type(2) {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+}
+
+#libraryIdCard > p:nth-of-type(2) {
+  grid-column: 2 !important;
+  grid-row: 4 !important;
+}
+
+#libraryIdCard > p:nth-of-type(3) {
+  grid-column: 2 !important;
+  grid-row: 5 !important;
+}
+
+#libraryIdCard > p:nth-of-type(4) {
+  grid-column: 2 !important;
+  grid-row: 6 !important;
+}
+
+#libraryIdCard > p:nth-of-type(5) {
+  grid-column: 2 !important;
+  grid-row: 7 !important;
+}
+
+#libraryIdCard > p {
+  margin: 1px !important;
+  font-size: 9px !important;
+}
+
+#libraryIdCard > div:last-of-type {
+  grid-column: 3 !important;
+  grid-row: 3 / 8 !important;
+  text-align: center !important;
+}
+
+#idCardQR img {
+  width: 65px !important;
+  height: 65px !important;
+}
+
     position: fixed !important;
     left: 50% !important;
 top: 50% !important;
