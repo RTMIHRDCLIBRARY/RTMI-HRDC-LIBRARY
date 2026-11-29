@@ -5,6 +5,56 @@
 $("printIdCard").onclick=()=>{
  window.print();
 };
+ #libraryIdCard {
+  display: grid !important;
+  grid-template-columns: 95px 1fr 100px !important;
+  grid-template-rows: auto auto auto auto auto auto !important;
+  gap: 4px !important;
+  align-items: center !important;
+  text-align: left !important;
+}
+
+#libraryIdCard > h3:first-child {
+  grid-column: 1 / 4 !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+#libraryIdCard > p:first-of-type {
+  grid-column: 1 / 4 !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+#libraryIdCard > div:nth-of-type(1) {
+  grid-column: 1 !important;
+  grid-row: 3 / 7 !important;
+}
+
+#idCardPhoto {
+  width: 85px !important;
+  height: 85px !important;
+}
+
+#libraryIdCard > h3:nth-of-type(2) {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  margin: 0 !important;
+}
+
+#libraryIdCard > p:nth-of-type(2),
+#libraryIdCard > p:nth-of-type(3),
+#libraryIdCard > p:nth-of-type(4),
+#libraryIdCard > p:nth-of-type(5) {
+  grid-column: 2 !important;
+  margin: 1px !important;
+  font-size: 11px !important;
+}
+
+#libraryIdCard > div:last-child {
+  grid-column: 3 !important;
+  grid-row: 3 / 7 !important;
+}
  <style>
 @media print {
   @page {
