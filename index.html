@@ -325,45 +325,40 @@ transform: translate(-50%, -50%) !important;
     </div>
   </form>
 </section>
+
 <section id="idCardPanel" class="panel">
   <h3>My Library ID Card</h3>
 
-  <div id="libraryIdCard" style="
-    max-width:420px;
-    padding:20px;
-    border:2px solid #66743b;
-    border-radius:14px;
-    background:#f7f8ef;
-    color:#26301b;
-  ">
+  <div id="libraryIdCard" class="library-id-card">
 
-    <h3 style="text-align:center;color:#66743b;">
-      RTMI-HRDC LIBRARY
-    </h3>
-
-    <p style="text-align:center;">
-      DIGITAL MEMBERSHIP CARD
-    </p>
-
-    <div style="text-align:center;">
-      <img id="idCardPhoto"
-           alt="Member Photo"
-           style="width:100px;height:100px;object-fit:cover;border-radius:50%;">
+    <div class="id-card-header">
+      <h3>RTMI-HRDC LIBRARY</h3>
+      <p>DIGITAL MEMBERSHIP CARD • ESTD. 2015</p>
     </div>
 
-    <h3 id="idCardName" style="text-align:center;">Member Name</h3>
+    <div class="id-card-photo">
+      <img id="idCardPhoto" alt="Member Photo">
+    </div>
 
-    <p><b>Member ID:</b> <span id="idCardMemberCode">—</span></p>
-    <p><b>Category:</b> <span id="idCardRole">—</span></p>
-    <p><b>Course:</b> <span id="idCardProgram">—</span></p>
-    <p><b>Session:</b> <span id="idCardSession">—</span></p>
+    <div class="id-card-details">
+      <h3 id="idCardName">Member Name</h3>
+      <p><b>Member ID:</b> <span id="idCardMemberCode">—</span></p>
+      <p><b>Category:</b> <span id="idCardRole">—</span></p>
+      <p><b>Course:</b> <span id="idCardProgram">—</span></p>
+      <p><b>Session:</b> <span id="idCardSession">—</span></p>
+    </div>
 
-    <div style="text-align:center;margin-top:15px;">
-     <div id="idCardQR" style="display:flex;justify-content:center;margin:10px;"></div>
-      <small>RTMI-HRDC Library Member</small>
+    <div class="id-card-qr">
+      <div id="idCardQR"></div>
+      <small>Library Member</small>
     </div>
 
   </div>
+
+  <button type="button" id="printIdCard">
+    Print ID Card
+  </button>
+</section>
 
   <button type="button" id="printIdCard">Print ID Card</button>
 </section>
