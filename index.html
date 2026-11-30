@@ -99,19 +99,19 @@ $("printIdCard").onclick=()=>{
 }
 
 @media print {
-  @page {
-    size: A4;
-    margin: 0;
-  }
+ @page {
+  size: A4;
+  margin: 0;
+}
 
-  body {
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+ body * {
+  visibility: hidden !important;
+}
 
-  body * {
-    visibility: hidden !important;
-  }
+#libraryIdCard,
+#libraryIdCard * {
+  visibility: visible !important;
+}
 
   #libraryIdCard,
   #libraryIdCard * {
