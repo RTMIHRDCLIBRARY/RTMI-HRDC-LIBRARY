@@ -149,6 +149,56 @@ $("printIdCard").onclick=()=>{
 }
   }
 
+#libraryIdCard {
+  /* your existing print settings stay here */
+}
+
+/* PASTE NEW CSS HERE */
+.library-id-card .id-card-header {
+  grid-column: 1 / 4 !important;
+  grid-row: 1 !important;
+}
+
+.library-id-card .id-card-photo {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+
+.library-id-card .id-card-details {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+
+.library-id-card .id-card-qr {
+  grid-column: 3 !important;
+  grid-row: 2 !important;
+}
+
+.library-id-card h3 {
+  font-size: 12px !important;
+}
+
+.library-id-card p {
+  font-size: 9px !important;
+  margin: 2px !important;
+}
+
+.library-id-card .id-card-photo img {
+  width: 23mm !important;
+  height: 28mm !important;
+}
+
+.library-id-card .id-card-qr img {
+  width: 18mm !important;
+  height: 18mm !important;
+}
+
+#printIdCard {
+  display: none !important;
+}
+
+/* The remaining old print CSS continues below */
+
   #printIdCard,
   button {
     display: none !important;
