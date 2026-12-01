@@ -1,139 +1,146 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RTMI-HRDC Library</title><link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-// Print Library ID Card
-$("printIdCard").onclick=()=>{
- window.print();
-};
-#idCardPhoto {
-  width: 85px !important;
-  height: 85px !important;
-}
-#libraryIdCard > h3:nth-of-type(2) {
-  grid-column: 2 !important;
-  grid-row: 3 !important;
-  margin: 0 !important;
-}
-#libraryIdCard > p:nth-of-type(2),
-#libraryIdCard > p:nth-of-type(3),
-#libraryIdCard > p:nth-of-type(4),
-#libraryIdCard > p:nth-of-type(5) {
-  grid-column: 2 !important;
-  margin: 1px !important;
-  font-size: 11px !important;
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RTMI-HRDC Library</title> 
+ 
+<style>
+/* ID CARD DESIGN */
+.library-id-card {
+  width: 420px;
+  max-width: 100%;
+  min-height: 210px;
+  box-sizing: border-box;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 85px 1fr 75px;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  background: #f7f8ef;
+  color: #26301b;
+  border: 2px solid #66743b;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-#libraryIdCard > div:last-child {
-  grid-column: 3 !important;
-  grid-row: 3 / 7 !important;
+.id-card-header {
+  grid-column: 1 / 4;
+  text-align: center;
 }
- <style>
-  /* Show ID Card Print button on dashboard */
+
+.id-card-header h3 {
+  color: #66743b;
+  margin: 0 0 4px;
+}
+
+.id-card-header p {
+  font-size: 10px;
+  margin: 0;
+}
+
+.id-card-photo img {
+  width: 80px;
+  height: 95px;
+  object-fit: cover;
+}
+
+.id-card-details h3 {
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.id-card-details p {
+  margin: 4px 0;
+  font-size: 10px;
+}
+
+.id-card-qr {
+  text-align: center;
+}
+
+.id-card-qr img {
+  width: 65px;
+  height: 65px;
+}
+
+.id-card-qr small {
+  font-size: 8px;
+}
+
+/* PRINT BUTTON ON DASHBOARD */
 #printIdCard {
   display: inline-block !important;
   visibility: visible !important;
   margin-top: 15px;
 }
 
+/* PRINT SETTINGS */
 @media print {
- @page {
-  size: A3;
-  margin: 0;
-}
+  @page {
+    size: A4;
+    margin: 0;
+  }
 
- body * {
-  visibility: hidden !important;
-}
-
-#libraryIdCard,
-#libraryIdCard * {
-  visibility: visible !important;
-}
+  body * {
+    visibility: hidden !important;
+  }
 
   #libraryIdCard,
   #libraryIdCard * {
     visibility: visible !important;
   }
 
- 
-#libraryIdCard {
-  position: absolute !important;
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%) !important;
-
-  width: 85.6mm !important;
-  height: 54mm !important;
-  max-width: none !important;
-
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  padding: 3mm !important;
-  overflow: hidden !important;
-
-  display: grid !important;
-  grid-template-columns: 25mm 1fr 22mm !important;
-  grid-template-rows: 10mm 1fr !important;
-  gap: 2mm !important;
-  align-items: center !important;
-
-  background: #f7f8ef !important;
-  color: #26301b !important;
-  border: 1px solid #66743b !important;
-
-  -webkit-print-color-adjust: exact !important;
-  print-color-adjust: exact !important;
-}
+  #libraryIdCard {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 85.6mm !important;
+    height: 54mm !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 3mm !important;
+    display: grid !important;
+    grid-template-columns: 25mm 1fr 22mm !important;
+    grid-template-rows: 10mm 1fr !important;
+    gap: 2mm !important;
+    overflow: hidden !important;
+    border: 1px solid #66743b !important;
+    border-radius: 3px !important;
+    background: #f7f8ef !important;
+    color: #26301b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-#libraryIdCard {
-  /* your existing print settings stay here */
-}
+  .id-card-header {
+    grid-column: 1 / 4 !important;
+    grid-row: 1 !important;
+  }
 
-/* PASTE NEW CSS HERE */
-.library-id-card .id-card-header {
-  grid-column: 1 / 4 !important;
-  grid-row: 1 !important;
-}
+  .id-card-photo {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
 
-.library-id-card .id-card-photo {
-  grid-column: 1 !important;
-  grid-row: 2 !important;
-}
+  .id-card-details {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+  }
 
-.library-id-card .id-card-details {
-  grid-column: 2 !important;
-  grid-row: 2 !important;
-}
+  .id-card-qr {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+  }
 
-.library-id-card .id-card-qr {
-  grid-column: 3 !important;
-  grid-row: 2 !important;
-}
+  .id-card-photo img {
+    width: 23mm !important;
+    height: 28mm !important;
+  }
 
-.library-id-card h3 {
-  font-size: 12px !important;
-}
-
-.library-id-card p {
-  font-size: 9px !important;
-  margin: 2px !important;
-}
-
-.library-id-card .id-card-photo img {
-  width: 23mm !important;
-  height: 28mm !important;
-}
-
-.library-id-card .id-card-qr img {
-  width: 18mm !important;
-  height: 18mm !important;
-}
-
-#printIdCard {
-  display: none !important;
-}
-
-/* The remaining old print CSS continues below */
+  .id-card-qr img {
+    width: 18mm !important;
+    height: 18mm !important;
+  }
 
   #printIdCard,
   button {
@@ -141,6 +148,8 @@ $("printIdCard").onclick=()=>{
   }
 }
 </style>
+</head>
+
 </head><body>
 <header><div class="logo">RTMI</div><div><h1>RTMI-HRDC Library</h1><small>Digital Library • Estd. 2015</small></div><button id="logout" class="hidden">Sign out</button></header>
 <main><section id="login" class="panel login"><h2>Library Login</h2><form id="loginForm"><label>Email</label><input id="email" type="email" required><label>Password</label><input id="password" type="password" required><button>Sign in</button></form><p id="loginMsg"></p><small>Library accounts are created by the administrator.</small></section>
