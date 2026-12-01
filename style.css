@@ -37,11 +37,13 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     break-inside: avoid !important;
   }
 
-  #idCardPanel > h3,
-  #printIdCard {
-    display: none !important;
-  }
+ #idCardPanel > h3 {
+  display: none !important;
+}
 
+#printIdCard {
+  display: none !important;
+}
   #libraryIdCard {
     display: grid !important;
     width: 85.6mm !important;
