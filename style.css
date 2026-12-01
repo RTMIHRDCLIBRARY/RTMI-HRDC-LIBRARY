@@ -67,3 +67,19 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     height: 110px !important;
   }
 }
+
+/* Restore normal dashboard display */
+@media screen {
+  #idCardPanel {
+    visibility: visible !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  #printIdCard {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
