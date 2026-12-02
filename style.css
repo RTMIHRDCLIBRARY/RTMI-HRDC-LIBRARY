@@ -55,21 +55,30 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-#idCardQR {
-  width: 24mm !important;
-  height: 24mm !important;
+.id-card-qr {
+  width: 20mm !important;
+  min-width: 20mm !important;
+  height: 28mm !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
   overflow: visible !important;
+}
+
+#idCardQR {
+  width: 20mm !important;
+  height: 20mm !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
 }
 
 #idCardQR canvas,
 #idCardQR img {
   display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: 24mm !important;
-  height: 24mm !important;
+  width: 20mm !important;
+  height: 20mm !important;
   max-width: none !important;
-}
 }
 
 /* Restore normal dashboard display */
