@@ -65,14 +65,12 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   justify-content: center !important;
   overflow: visible !important;
 }
-
 #idCardQR {
   width: 20mm !important;
   height: 20mm !important;
   overflow: visible !important;
   flex-shrink: 0 !important;
 }
-
 #idCardQR canvas,
 #idCardQR img {
   display: block !important;
@@ -80,7 +78,6 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   height: 20mm !important;
   max-width: none !important;
 }
-
 /* Restore normal dashboard display */
 @media screen {
   #idCardPanel {
@@ -111,7 +108,6 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   visibility: visible;
   opacity: 1;
 }
-
 #printIdCard:hover {
   background: #465126;
   color: white;
