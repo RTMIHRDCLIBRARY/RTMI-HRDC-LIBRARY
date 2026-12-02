@@ -42,7 +42,8 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
 
 #printIdCard {
   display: none !important;
-}
+} 
+  
   #libraryIdCard {
     display: grid !important;
     width: 85.6mm !important;
@@ -64,20 +65,23 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   align-items: center !important;
   justify-content: center !important;
   overflow: visible !important;
-}
+} 
+  
 #idCardQR {
   width: 20mm !important;
   height: 20mm !important;
   overflow: visible !important;
   flex-shrink: 0 !important;
-}
+} 
+  
 #idCardQR canvas,
 #idCardQR img {
   display: block !important;
   width: 20mm !important;
   height: 20mm !important;
   max-width: none !important;
-}
+} 
+  
 /* Restore normal dashboard display */
 @media screen {
   #idCardPanel {
@@ -92,7 +96,8 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     opacity: 1 !important;
     filter: none !important;
   }
-}
+} 
+  
 /* RTMI-HRDC Print ID Card Button */
 #printIdCard {
   display: inline-block;
@@ -107,7 +112,8 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   cursor: pointer;
   visibility: visible;
   opacity: 1;
-}
+} 
+  
 #printIdCard:hover {
   background: #465126;
   color: white;
