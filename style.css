@@ -5,7 +5,7 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   .id-card-qr {
   width: 20mm !important;
   min-width: 20mm !important;
-  height: 28mm !important;
+  height: 20mm !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -14,8 +14,8 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
 }
 
 #idCardQR {
-  width: 20mm !important;
-  height: 20mm !important;
+  width: 15mm !important;
+  height: 15mm !important;
   overflow: visible !important;
   flex-shrink: 0 !important;
 }
@@ -23,8 +23,8 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
 #idCardQR canvas,
 #idCardQR img {
   display: block !important;
-  width: 20mm !important;
-  height: 20mm !important;
+  width: 15mm !important;
+  height: 15mm !important;
   max-width: none !important;
 }
 
