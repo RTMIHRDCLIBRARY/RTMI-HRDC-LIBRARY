@@ -6,7 +6,6 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     size: A4;
     margin: 0;
   }
-
   body {
     margin: 0 !important;
     background: white !important;
