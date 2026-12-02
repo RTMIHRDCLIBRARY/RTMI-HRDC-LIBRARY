@@ -55,16 +55,21 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+#idCardQR {
+  width: 24mm !important;
+  height: 24mm !important;
+  overflow: visible !important;
+}
 
-  #idCardQR,
-  #idCardQR canvas,
-  #idCardQR img {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    width: 110px !important;
-    height: 110px !important;
-  }
+#idCardQR canvas,
+#idCardQR img {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 24mm !important;
+  height: 24mm !important;
+  max-width: none !important;
+}
 }
 
 /* Restore normal dashboard display */
