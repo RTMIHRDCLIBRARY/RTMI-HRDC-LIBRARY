@@ -82,3 +82,23 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
     filter: none !important;
   }
 }
+/* RTMI-HRDC Print ID Card Button */
+#printIdCard {
+  display: inline-block;
+  background: #66733b;
+  color: #ffffff;
+  padding: 12px 28px;
+  margin-top: 18px;
+  border: 2px solid #465126;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  visibility: visible;
+  opacity: 1;
+}
+
+#printIdCard:hover {
+  background: #465126;
+  color: white;
+}
