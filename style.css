@@ -102,7 +102,7 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   height: 20mm !important;
   max-width: none !important;
 } 
-  
+}  
 /* Restore normal dashboard display */
 @media screen {
   #idCardPanel {
