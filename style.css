@@ -147,3 +147,14 @@ root{--olive:#66733b;--dark:#465126;--paper:#f5f6ef;--line:#dce1d1}*{box-sizing:
   padding: 11px 20px;
   border-radius: 7px;
 }
+/* Restore library header */
+header {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+header * {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
