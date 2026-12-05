@@ -8,6 +8,7 @@ async function init(){
 $("app").classList.add("hidden");
 $("logout").classList.add("hidden");
 $("registerPanel").classList.add("hidden");
+ $("cataloguePanel").classList.remove("hidden");
  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){msg("loginMsg","First add your Project URL and Publishable key in config.js.",true);return}
  sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
  const {data:{session}}=await sb.auth.getSession();if(session)await enter(session.user);
