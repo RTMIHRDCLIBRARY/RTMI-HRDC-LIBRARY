@@ -183,7 +183,7 @@ if(staff()){
 body.append(tr);
 }
 }
-const memberColumns="id,full_name,member_code,role,email,phone,program,department,designation,address,status,joining_date,expiry_date";
+const memberColumns="id,full_name,member_code,role,email,phone,program,department,designation,address,status,account_status,joining_date,expiry_date";
 async function loadMembers(){
  msg("memberMsg","Loading members…");
  const {data,error}=await sb.from("profiles").select(memberColumns).order("full_name",{ascending:true}).limit(1000);
