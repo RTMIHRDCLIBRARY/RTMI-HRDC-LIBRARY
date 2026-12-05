@@ -14,7 +14,12 @@ $("cataloguePanel").classList.add("hidden");
  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){msg("loginMsg","First add your Project URL and Publishable key in config.js.",true);return}
  sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
  const {data:{session}}=await sb.auth.getSession();if(session)await enter(session.user);
- sb.auth.onAuthStateChange((_e,s)=>{if(s)setTimeout(()=>enter(s.user),0);else{$("login").classList.remove("hidden");$("app").classList.add("hidden");$("logout").classList.add("hidden")}});
+ sb.auth.onAuthStateChange((_e,s)=>{if(s)setTimeout(()=>enter(s.user),0);else{
+$("login").classList.remove("hidden");
+$("app").classList.add("hidden");
+$("logout").classList.add("hidden");
+$("cataloguePanel").classList.add("hidden");
+}
 }
 async function enter(u){
   user=u;
