@@ -4,10 +4,12 @@ const $=id=>document.getElementById(id);let sb,user,profile,books=[],members=[],
 const staff=()=>["admin","librarian"].includes(profile?.role);
 function msg(id,t,error=false){$(id).textContent=t;$(id).style.color=error?"#a12828":""}
 async function init(){
- $("login").classList.remove("hidden");
+else{
+$("login").classList.remove("hidden");
 $("app").classList.add("hidden");
 $("logout").classList.add("hidden");
-$("registerPanel").classList.add("hidden");
+$("cataloguePanel").classList.add("hidden");
+}
  $("cataloguePanel").classList.remove("hidden");
  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){msg("loginMsg","First add your Project URL and Publishable key in config.js.",true);return}
  sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
