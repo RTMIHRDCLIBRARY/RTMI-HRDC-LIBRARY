@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);let sb,user,profile,books=[],members=[],
 const staff=()=>["admin","librarian"].includes(profile?.role);
 function msg(id,t,error=false){$(id).textContent=t;$(id).style.color=error?"#a12828":""}
 async function init(){
-else{
+{
 $("login").classList.remove("hidden");
 $("app").classList.add("hidden");
 $("logout").classList.add("hidden");
