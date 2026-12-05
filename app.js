@@ -198,6 +198,36 @@ function renderMembers(){
  [m.member_code,m.full_name,m.role,m.program,m.phone,m.status||"Active"].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.append(td)});
  const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent="Edit";btn.onclick=()=>editMember(m);td.append(btn);tr.append(td);body.append(tr)}
 }
+
+async function changeMemberAccess(memberId, action){
+ if(profile?.role!=="admin"){
+  alert("Only the Admin can change member access.");
+  return;
+ }
+
+ const member=members.find(m=>m.id===memberId);
+ if(!member || member.role==="admin"){
+  alert("This administrator account cannot be changed here.");
+  return;
+ }
+
+ const nextStatus=action==="deactivate"?"rejected":"approved";
+
+ if(!confirm("Are you sure you want to "+action+" this member?")) return;
+
+ const {error}=await sb.from("profiles")
+  .update({account_status:nextStatus})
+  .eq("id",memberId);
+
+ if(error){
+  alert("Error: "+error.message);
+  return;
+ }
+
+ alert("Member access updated successfully.");
+ await loadMembers();
+}
+
 function editMember(m){
  selectedMemberId=m.id;$("memberFormTitle").textContent="Edit member: "+(m.full_name||m.member_code||"Profile");
  for(const id of ["fullName","memberCode","memberEmail","memberPhone","memberProgram","memberDepartment","memberDesignation","memberAddress","memberStatus","joiningDate","expiryDate"]){
