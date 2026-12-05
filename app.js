@@ -23,7 +23,7 @@ $("registerPanel").classList.add("hidden");
     $("logout").classList.add("hidden");
     $("cataloguePanel").classList.add("hidden");
   }
-}
+});
 async function enter(u){
   user=u;
  const {data,error}=await sb.from("profiles")
