@@ -191,12 +191,59 @@ async function loadMembers(){
  members=data||[];$("memberCount").textContent=members.length;renderMembers();msg("memberMsg","Member records loaded.");
 }
 function renderMembers(){
- const q=$("memberSearch").value.toLowerCase().trim(),body=$("memberRows");body.replaceChildren();
- const filtered=members.filter(m=>[m.full_name,m.member_code,m.email,m.phone,m.role,m.program].some(v=>String(v||"").toLowerCase().includes(q)));
- if(!filtered.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=6;td.textContent="No matching members found.";tr.append(td);body.append(tr);return}
- for(const m of filtered){const tr=document.createElement("tr");
- [m.member_code,m.full_name,m.role,m.program,m.phone,m.status||"Active"].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.append(td)});
- const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent="Edit";btn.onclick=()=>editMember(m);td.append(btn);tr.append(td);body.append(tr)}
+ const q=$("memberSearch").value.toLowerCase().trim();
+ const body=$("memberRows");
+ body.replaceChildren();
+
+ const filtered=members.filter(m=>
+  [m.full_name,m.member_code,m.email,m.phone,m.role,m.program]
+  .some(v=>String(v||"").toLowerCase().includes(q))
+ );
+
+ if(!filtered.length){
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");
+  td.colSpan=7;
+  td.textContent="No matching members found.";
+  tr.append(td);
+  body.append(tr);
+  return;
+ }
+
+ for(const m of filtered){
+  const tr=document.createElement("tr");
+
+  [m.member_code,m.full_name,m.role,m.program,m.phone,
+   m.account_status||"unknown"]
+  .forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v||"—";
+   tr.append(td);
+  });
+
+  const td=document.createElement("td");
+
+  const edit=document.createElement("button");
+  edit.type="button";
+  edit.textContent="Edit";
+  edit.onclick=()=>editMember(m);
+  td.append(edit);
+
+  if(m.role!=="admin"){
+   const access=document.createElement("button");
+   access.type="button";
+   access.textContent=m.account_status==="approved"
+    ?"Deactivate":"Reactivate";
+   access.onclick=()=>changeMemberAccess(
+    m.id,
+    m.account_status==="approved"?"deactivate":"reactivate"
+   );
+   td.append(access);
+  }
+
+  tr.append(td);
+  body.append(tr);
+ }
 }
 
 async function changeMemberAccess(memberId, action){
