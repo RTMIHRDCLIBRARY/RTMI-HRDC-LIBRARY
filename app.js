@@ -158,7 +158,11 @@ tr.append(pdf);
 if(staff()){
  const td=document.createElement("td");
  const btn=document.createElement("button");
-
+ const editBtn=document.createElement("button");
+ editBtn.type="button";
+ editBtn.textContent="Edit";
+ editBtn.onclick=()=>editBook(b);
+ td.append(editBtn);
  btn.textContent="Delete";
 
  btn.onclick=async()=>{
