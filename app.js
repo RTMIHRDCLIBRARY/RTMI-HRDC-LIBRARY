@@ -313,12 +313,74 @@ function editBook(b){
  msg("bookMsg","Editing: "+b.title);
  $("bookForm").scrollIntoView({behavior:"smooth",block:"center"});
 }
+
+
 $("bookForm").onsubmit=async e=>{
- e.preventDefault();if(!staff())return;msg("bookMsg","Saving…");const f=$("pdf").files[0];if(f&&f.type!=="application/pdf"){msg("bookMsg","Select a PDF file only.",true);return}
- const rec={accession_no:$("accession").value.trim(),title:$("title").value.trim(),author:$("author").value.trim()||null,isbn:$("isbn").value.trim()||null,ddc_number:$("ddc").value.trim()||null,category:$("category").value.trim()||null,publisher:$("publisher").value.trim()||null,edition:$("edition").value.trim()||null,total_copies:Number($("copies").value)||1,shelf_location:$("shelf").value.trim()||null,description:$("description").value.trim()||null};
- if(f){const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const {error}=await sb.storage.from("library-pdfs").upload(path,f,{contentType:"application/pdf"});if(error){msg("bookMsg",error.message,true);return}rec.pdf_path=path}
- const {error}=await sb.from("books").insert(rec);if(error){msg("bookMsg",error.message,true);return}e.target.reset();$("copies").value=1;msg("bookMsg","Book saved.");await loadBooks()
+ e.preventDefault();
+ if(!staff())return;
+
+ msg("bookMsg","Saving…");
+
+ const f=$("pdf").files[0];
+
+ if(f&&f.type!=="application/pdf"){
+  msg("bookMsg","Select a PDF file only.",true);
+  return;
+ }
+
+ const rec={
+  accession_no:$("accession").value.trim(),
+  title:$("title").value.trim(),
+  author:$("author").value.trim()||null,
+  isbn:$("isbn").value.trim()||null,
+  ddc_number:$("ddc").value.trim()||null,
+  category:$("category").value.trim()||null,
+  publisher:$("publisher").value.trim()||null,
+  edition:$("edition").value.trim()||null,
+  total_copies:Number($("copies").value)||1,
+  shelf_location:$("shelf").value.trim()||null,
+  description:$("description").value.trim()||null
+ };
+
+ if(f){
+  const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+  const {error:uploadError}=await sb.storage
+   .from("library-pdfs")
+   .upload(path,f,{contentType:"application/pdf"});
+
+  if(uploadError){
+   msg("bookMsg",uploadError.message,true);
+   return;
+  }
+
+  rec.pdf_path=path;
+ }
+
+ let result;
+
+ if(selectedBookId){
+  result=await sb.from("books")
+   .update(rec)
+   .eq("id",selectedBookId);
+ }else{
+  result=await sb.from("books").insert(rec);
+ }
+
+ if(result.error){
+  msg("bookMsg",result.error.message,true);
+  return;
+ }
+
+ selectedBookId=null;
+ e.target.reset();
+ $("copies").value=1;
+ $("bookForm").querySelector('button[type="submit"]').textContent="Save book";
+
+ msg("bookMsg","Book saved successfully.");
+ await loadBooks();
 };
+
 $("memberSearch").oninput=renderMembers;
 $("memberForm").onsubmit=async e=>{
  e.preventDefault();if(!staff()||!selectedMemberId){msg("memberEditMsg","Select an existing member using the Edit button first.",true);return}
