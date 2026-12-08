@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
-const $=id=>document.getElementById(id);let sb,user,profile,books=[],members=[],selectedMemberId=null;
+const $=id=>document.getElementById(id);let sb,user,profile,books=[],members=[],selectedMemberId=null,selectedBookId=null;
 const staff=()=>["admin","librarian"].includes(profile?.role);
 function msg(id,t,error=false){$(id).textContent=t;$(id).style.color=error?"#a12828":""}
 async function init(){
