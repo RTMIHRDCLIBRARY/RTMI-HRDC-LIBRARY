@@ -182,3 +182,34 @@ header * {
     max-width: 100% !important;
   }
 }
+/* RTMI-HRDC Dashboard Section Colours */
+
+#profilePanel {
+  background: #E8EEDB;
+  border-left: 5px solid #66733B;
+}
+
+#idCardPanel {
+  background: #E1EDF5;
+  border-left: 5px solid #527A9B;
+}
+
+#cataloguePanel {
+  background: #F7EBD8;
+  border-left: 5px solid #A97839;
+}
+
+#membersPanel {
+  background: #E9E3F3;
+  border-left: 5px solid #8066A6;
+}
+
+#pendingApprovalsPanel {
+  background: #F5E2E2;
+  border-left: 5px solid #A65C5C;
+}
+
+#staff {
+  background: #E5EFEA;
+  border-left: 5px solid #56836D;
+}
