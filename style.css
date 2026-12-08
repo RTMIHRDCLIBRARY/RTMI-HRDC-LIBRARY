@@ -249,3 +249,53 @@ header * {
   border-radius: 12px;
   padding: 20px;
 }
+/* Dashboard Button Design */
+
+#profilePanel button,
+#idCardPanel button,
+#cataloguePanel button,
+#membersPanel button,
+#pendingApprovalsPanel button,
+#staff button {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#profilePanel button {
+  background: #66733B;
+  color: white;
+}
+
+#idCardPanel button {
+  background: #527A9B;
+  color: white;
+}
+
+#cataloguePanel button,
+#staff button {
+  background: #A97839;
+  color: white;
+}
+
+#membersPanel button {
+  background: #8066A6;
+  color: white;
+}
+
+#pendingApprovalsPanel button {
+  background: #A65C5C;
+  color: white;
+}
+
+#profilePanel button:hover,
+#idCardPanel button:hover,
+#cataloguePanel button:hover,
+#membersPanel button:hover,
+#pendingApprovalsPanel button:hover,
+#staff button:hover {
+  filter: brightness(0.9);
+}
