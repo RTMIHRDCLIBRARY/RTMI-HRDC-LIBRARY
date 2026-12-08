@@ -290,6 +290,29 @@ function editMember(m){
 }
 $("loginForm").onsubmit=async e=>{e.preventDefault();msg("loginMsg","Signing in…");const {data,error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)msg("loginMsg",error.message,true);else await enter(data.user)};
 $("logout").onclick=()=>sb.auth.signOut();$("search").oninput=render;
+// Edit existing book
+function editBook(b){
+ selectedBookId=b.id;
+
+ $("accession").value=b.accession_no||"";
+ $("title").value=b.title||"";
+ $("author").value=b.author||"";
+ $("isbn").value=b.isbn||"";
+ $("ddc").value=b.ddc_number||"";
+ $("category").value=b.category||"";
+ $("publisher").value=b.publisher||"";
+ $("edition").value=b.edition||"";
+ $("copies").value=b.total_copies||1;
+ $("shelf").value=b.shelf_location||"";
+ $("description").value=b.description||"";
+
+ $("pdf").value="";
+
+ $("bookForm").querySelector('button[type="submit"]').textContent="Save Changes";
+
+ msg("bookMsg","Editing: "+b.title);
+ $("bookForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
 $("bookForm").onsubmit=async e=>{
  e.preventDefault();if(!staff())return;msg("bookMsg","Saving…");const f=$("pdf").files[0];if(f&&f.type!=="application/pdf"){msg("bookMsg","Select a PDF file only.",true);return}
  const rec={accession_no:$("accession").value.trim(),title:$("title").value.trim(),author:$("author").value.trim()||null,isbn:$("isbn").value.trim()||null,ddc_number:$("ddc").value.trim()||null,category:$("category").value.trim()||null,publisher:$("publisher").value.trim()||null,edition:$("edition").value.trim()||null,total_copies:Number($("copies").value)||1,shelf_location:$("shelf").value.trim()||null,description:$("description").value.trim()||null};
