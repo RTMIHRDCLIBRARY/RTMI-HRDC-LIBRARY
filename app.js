@@ -99,7 +99,7 @@ if(staff())await loadPendingRegistrations();
  await loadBooks();if(staff())await loadMembers();
 }
 async function loadBooks(){
- const {data,error}=await sb.from("books").select("id,accession_no,title,author,isbn,ddc_number,category,pdf_path").order("title").limit(1000);
+ const {data,error}=await sb.from("books").select("id,accession_no,title,author,isbn,ddc_number,category,publisher,edition,total_copies,shelf_location,description,pdf_path").order("title").limit(1000);
  if(error){msg("catalogueMsg",error.message,true);return}books=data||[];$("count").textContent=books.length;render();
 }
 function render(){
