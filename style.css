@@ -299,3 +299,43 @@ header * {
 #staff button:hover {
   filter: brightness(0.9);
 }
+/* Modern RTMI-HRDC Dashboard Design */
+
+.panel {
+  box-shadow: 0 4px 14px rgba(40, 50, 25, 0.08);
+  margin-bottom: 22px;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.panel:hover {
+  box-shadow: 0 7px 20px rgba(40, 50, 25, 0.13);
+}
+
+.panel h3,
+.panel h2 {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(70, 81, 38, 0.15);
+}
+
+.panel input,
+.panel select,
+.panel textarea {
+  border-radius: 7px;
+  border: 1px solid #ccd4c1;
+  padding: 10px;
+}
+
+.panel input:focus,
+.panel select:focus,
+.panel textarea:focus {
+  outline: none;
+  border-color: #66733B;
+  box-shadow: 0 0 0 3px rgba(102, 115, 59, 0.12);
+}
+
+.panel table {
+  border-radius: 8px;
+  overflow: hidden;
+}
