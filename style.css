@@ -213,3 +213,39 @@ header * {
   background: #E5EFEA;
   border-left: 5px solid #56836D;
 }
+/* Dashboard Section Heading Colours */
+
+#profilePanel h3 {
+  color: #465126;
+}
+
+#idCardPanel h3 {
+  color: #365E7A;
+}
+
+#cataloguePanel h3 {
+  color: #91652C;
+}
+
+#membersPanel h3 {
+  color: #70558F;
+}
+
+#pendingApprovalsPanel h2 {
+  color: #994E4E;
+}
+
+#staff h3 {
+  color: #416B56;
+}
+
+/* Rounded section corners */
+#profilePanel,
+#idCardPanel,
+#cataloguePanel,
+#membersPanel,
+#pendingApprovalsPanel,
+#staff {
+  border-radius: 12px;
+  padding: 20px;
+}
