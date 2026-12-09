@@ -255,8 +255,37 @@
   <p id="registerMsg"></p>
 </section>
 
-<section id="app" class="hidden"><h2>Library Dashboard</h2><p id="who"></p><div class="stats"><b>Catalogue records: <span id="count">0</span></b><b>Role: <span id="role"></span></b></div> 
-  
+<section id="app" class="hidden"><h2>Library Dashboard</h2><p id="who"></p>
+ <div class="stats"><b>Catalogue records: <span id="count">0</span></b><b>Role: <span id="role"></span></b></div> 
+ <div id="statsPanel" class="stats hidden">
+
+  <div class="stat-card books-stat">
+    <h3>Total Books</h3>
+    <strong id="statBooks">0</strong>
+    <small>Library catalogue</small>
+  </div>
+
+  <div class="stat-card members-stat">
+    <h3>Total Members</h3>
+    <strong id="statMembers">0</strong>
+    <small>Registered members</small>
+  </div>
+
+  <div class="stat-card pending-stat">
+    <h3>Pending Approvals</h3>
+    <strong id="statPending">0</strong>
+    <small>Awaiting approval</small>
+  </div>
+
+  <div class="stat-card staff-stat">
+    <h3>Library Staff</h3>
+    <strong id="statStaff">0</strong>
+    <small>Admins and librarians</small>
+  </div>
+
+</div>
+
+<p id="role" class="hidden"></p> 
 <section id="profilePanel" class="panel">
   <h3>My Profile</h3>
   <p>View and update your personal information.</p> 
