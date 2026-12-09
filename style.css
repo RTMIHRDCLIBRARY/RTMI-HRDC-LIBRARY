@@ -428,3 +428,73 @@ header #logout:hover {
   border-radius: 8px;
   border-left: 4px solid #66733B;
 }
+/* Library Statistics Dashboard */
+
+#statsPanel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+#statsPanel.hidden {
+  display: none;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-left: 5px solid;
+}
+
+.stat-card h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.stat-card small {
+  font-size: 12px;
+}
+
+.books-stat {
+  background: #E8EEDB;
+  border-color: #66733B;
+  color: #465126;
+}
+
+.members-stat {
+  background: #E1EDF5;
+  border-color: #527A9B;
+  color: #365E7A;
+}
+
+.pending-stat {
+  background: #F5E2E2;
+  border-color: #A65C5C;
+  color: #994E4E;
+}
+
+.staff-stat {
+  background: #E9E3F3;
+  border-color: #8066A6;
+  color: #70558F;
+}
+
+@media (max-width: 700px) {
+  #statsPanel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 400px) {
+  #statsPanel {
+    grid-template-columns: 1fr;
+  }
+}
