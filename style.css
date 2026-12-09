@@ -498,3 +498,53 @@ header #logout:hover {
     grid-template-columns: 1fr;
   }
 }
+/* RTMI-HRDC Welcome Banner */
+#welcomeBanner{
+  background:linear-gradient(135deg,#465126,#66733B);
+  color:#fff;
+  padding:30px;
+  margin:20px 0;
+  border-radius:16px;
+  border-left:7px solid #B6C18A;
+  box-shadow:0 5px 18px rgba(0,0,0,.12);
+}
+
+#welcomeBanner .welcome-tag{
+  display:inline-block;
+  background:#E8EEDB;
+  color:#465126;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+#welcomeBanner h1{
+  font-size:18px;
+  margin:18px 0 5px;
+  color:#E5EBD4;
+}
+
+#welcomeBanner h2{
+  font-size:30px;
+  margin:5px 0;
+  color:#fff;
+}
+
+#welcomeBanner h3{
+  font-size:23px;
+  margin:5px 0 12px;
+  color:#DCE6C3;
+}
+
+#welcomeBanner p{
+  color:#fff;
+  line-height:1.6;
+  margin:8px 0;
+}
+
+@media(max-width:600px){
+  #welcomeBanner{padding:22px;}
+  #welcomeBanner h2{font-size:24px;}
+  #welcomeBanner h3{font-size:19px;}
+}
