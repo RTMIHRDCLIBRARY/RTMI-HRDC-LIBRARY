@@ -98,7 +98,11 @@ $("login").classList.add("hidden");;$("app").classList.remove("hidden");$("logou
  $("membersPanel").classList.toggle("hidden",!staff());
  $("pendingApprovalsPanel").classList.toggle("hidden",!staff());
 if(staff())await loadPendingRegistrations();
- await loadBooks();if(staff())await loadMembers();
+await loadBooks();
+if(staff()){
+ await loadMembers();
+ await loadDashboardStats();
+}
 }
 async function loadBooks(){
  const {data,error}=await sb.from("books").select("id,accession_no,title,author,isbn,ddc_number,category,publisher,edition,total_copies,shelf_location,description,pdf_path").order("title").limit(1000);
