@@ -200,6 +200,32 @@ async function loadMembers(){
  if(error){msg("memberMsg",error.message,true);return}
  members=data||[];$("memberCount").textContent=members.length;renderMembers();msg("memberMsg","Member records loaded.");
 }
+  async function loadDashboardStats(){
+ if(!staff())return;
+
+ const [membersResult,pendingResult,staffResult]=await Promise.all([
+  sb.from("profiles").select("id",{count:"exact",head:true})
+   .in("role",["student","teacher","staff"])
+   .eq("account_status","approved"),
+
+  sb.from("profiles").select("id",{count:"exact",head:true})
+   .eq("account_status","pending"),
+
+  sb.from("profiles").select("id",{count:"exact",head:true})
+   .in("role",["admin","librarian"])
+   .eq("account_status","approved")
+ ]);
+
+ if(membersResult.error || pendingResult.error || staffResult.error){
+  console.error("Dashboard statistics error:",
+   membersResult.error,pendingResult.error,staffResult.error);
+  return;
+ }
+
+ $("statMembers").textContent=membersResult.count??0;
+ $("statPending").textContent=pendingResult.count??0;
+ $("statStaff").textContent=staffResult.count??0;
+}
 function renderMembers(){
  const q=$("memberSearch").value.toLowerCase().trim();
  const body=$("memberRows");
