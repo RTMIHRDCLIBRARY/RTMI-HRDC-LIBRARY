@@ -102,7 +102,11 @@ if(staff())await loadPendingRegistrations();
 }
 async function loadBooks(){
  const {data,error}=await sb.from("books").select("id,accession_no,title,author,isbn,ddc_number,category,publisher,edition,total_copies,shelf_location,description,pdf_path").order("title").limit(1000);
- if(error){msg("catalogueMsg",error.message,true);return}books=data||[];$("count").textContent=books.length;render();
+ if(error){msg("catalogueMsg",error.message,true);return}
+ books=data||[];
+$("count").textContent=books.length;
+if(staff()) $("statBooks").textContent=books.length;
+render();
 }
 function render(){
  const q=$("search").value.toLowerCase().trim(),body=$("rows");body.replaceChildren();
