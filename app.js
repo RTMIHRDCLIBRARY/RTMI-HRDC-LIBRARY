@@ -525,6 +525,15 @@ async function rejectMember(id){
  await loadPendingRegistrations();
  await loadMembers();
 }
+// Edit Profile Button
+$("editProfileBtn").onclick=()=>{
+ $("profileForm").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+ $("myFullName").focus();
+ msg("profileMsg","You can now edit your profile. Click Save My Profile when finished.");
+};
 // Save My Profile
 $("profileForm").onsubmit=async e=>{
  e.preventDefault();
