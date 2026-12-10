@@ -548,3 +548,56 @@ header #logout:hover {
   #welcomeBanner h2{font-size:24px;}
   #welcomeBanner h3{font-size:19px;}
 }
+/* RTMI-HRDC NOTICE BOARD */
+
+#noticeBoardPanel{
+  background:#F5F6EF;
+  border-left:6px solid #66733B;
+  padding:22px;
+  margin:20px 0;
+  border-radius:12px;
+}
+
+#noticeBoardPanel h2{
+  color:#465126;
+}
+
+#noticeAdminForm{
+  background:#E8EEDB;
+  padding:18px;
+  border-radius:10px;
+  margin:18px 0;
+}
+
+#noticeForm input,
+#noticeForm select,
+#noticeForm textarea{
+  width:100%;
+  padding:11px;
+  margin:8px 0 14px;
+  border:1px solid #CCD4B9;
+  border-radius:7px;
+  font:inherit;
+}
+
+#noticeForm textarea{
+  min-height:110px;
+}
+
+.notice-item{
+  background:white;
+  padding:18px;
+  margin:14px 0;
+  border-radius:10px;
+  border-left:5px solid #9BA66A;
+  box-shadow:0 3px 10px rgba(0,0,0,.06);
+}
+
+.notice-item h3{
+  color:#465126;
+  margin-top:0;
+}
+
+.notice-item small{
+  color:#777;
+}
