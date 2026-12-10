@@ -152,32 +152,6 @@ async function loadNotices(){
  `).join("");
 }
 
-// Publish notice
-$("noticeForm").onsubmit=async e=>{
- e.preventDefault();
-
- if(!staff())return;
-
- const record={
-  title:$("noticeTitle").value.trim(),
-  message:$("noticeMessage").value.trim(),
-  notice_type:$("noticeType").value,
-  is_important:$("noticeImportant").checked,
-  expiry_date:$("noticeExpiry").value||null,
-  created_by:user.id
- };
-
- const {error}=await sb.from("notices").insert(record);
-
- if(error){
-  msg("noticeMsg",error.message,true);
-  return;
- }
-
- $("noticeForm").reset();
- msg("noticeMsg","Notice published successfully!");
- await loadNotices();
-};
 // Publish notice with PDF or Picture attachment
 $("noticeForm").onsubmit=async e=>{
  e.preventDefault();
