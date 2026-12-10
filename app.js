@@ -104,6 +104,113 @@ if(staff()){
  await loadDashboardStats();
 }
 }
+// NOTICE BOARD
+
+function escapeNoticeText(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[ch]);
+}
+
+async function loadNotices(){
+ const {data,error}=await sb.from("notices")
+  .select("*")
+  .order("is_important",{ascending:false})
+  .order("published_at",{ascending:false});
+
+ if(error){
+  $("noticeList").textContent="Unable to load notices: "+error.message;
+  return;
+ }
+
+ const today=new Date().toISOString().slice(0,10);
+ const notices=(data||[]).filter(n=>!n.expiry_date||n.expiry_date>=today);
+
+ if(!notices.length){
+  $("noticeList").innerHTML="<p>No notices available.</p>";
+  return;
+ }
+
+ $("noticeList").innerHTML=notices.map(n=>`
+  <article class="notice-item">
+   <h3>${escapeNoticeText(n.title)}</h3>
+   <small>${escapeNoticeText(n.notice_type)} •
+    ${new Date(n.published_at).toLocaleDateString()}</small>
+   ${n.is_important?'<p><strong>⭐ IMPORTANT NOTICE</strong></p>':""}
+   <p>${escapeNoticeText(n.message).replace(/\n/g,"<br>")}</p>
+   ${staff()?`
+    <button type="button" data-edit-notice="${n.id}">Edit</button>
+    <button type="button" data-delete-notice="${n.id}">Delete</button>
+   `:""}
+  </article>
+ `).join("");
+}
+
+// Publish notice
+$("noticeForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ if(!staff())return;
+
+ const record={
+  title:$("noticeTitle").value.trim(),
+  message:$("noticeMessage").value.trim(),
+  notice_type:$("noticeType").value,
+  is_important:$("noticeImportant").checked,
+  expiry_date:$("noticeExpiry").value||null,
+  created_by:user.id
+ };
+
+ const {error}=await sb.from("notices").insert(record);
+
+ if(error){
+  msg("noticeMsg",error.message,true);
+  return;
+ }
+
+ $("noticeForm").reset();
+ msg("noticeMsg","Notice published successfully!");
+ await loadNotices();
+};
+
+// Edit and delete notices
+$("noticeList").addEventListener("click",async e=>{
+ const editId=e.target.dataset.editNotice;
+ const deleteId=e.target.dataset.deleteNotice;
+
+ if(!staff())return;
+
+ if(editId){
+  const notice=(await sb.from("notices")
+   .select("*").eq("id",editId).single()).data;
+
+  if(!notice)return;
+
+  const title=prompt("Edit notice title:",notice.title);
+  if(title===null)return;
+
+  const message=prompt("Edit notice message:",notice.message);
+  if(message===null)return;
+
+  const {error}=await sb.from("notices")
+   .update({title:title.trim(),message:message.trim()})
+   .eq("id",editId);
+
+  if(error)alert(error.message);
+  else await loadNotices();
+ }
+
+ if(deleteId && confirm("Are you sure you want to delete this notice?")){
+  const {error}=await sb.from("notices").delete().eq("id",deleteId);
+
+  if(error)alert(error.message);
+  else await loadNotices();
+ }
+});
 async function loadBooks(){
  const {data,error}=await sb.from("books").select("id,accession_no,title,author,isbn,ddc_number,category,publisher,edition,total_copies,shelf_location,description,pdf_path").order("title").limit(1000);
  if(error){msg("catalogueMsg",error.message,true);return}
