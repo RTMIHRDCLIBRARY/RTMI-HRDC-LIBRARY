@@ -93,6 +93,7 @@ if(data.profile_photo_path){
 $("login").classList.add("hidden");;$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
  $("who").textContent=(data.full_name||"Library user")+" • "+u.email;$("role").textContent=data.role||"member";
  $("staff").classList.toggle("hidden",!staff());
+ $("noticeAdminForm").classList.toggle("hidden",!staff());
  $("statsPanel").classList.toggle("hidden",!staff());
  $("actionHead").classList.toggle("hidden",!staff());
  $("membersPanel").classList.toggle("hidden",!staff());
