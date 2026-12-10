@@ -284,7 +284,13 @@
 
       <label>Expiry date (optional)</label>
       <input id="noticeExpiry" type="date">
-
+<label>Attach PDF or Picture (optional)</label>
+<input
+  id="noticeAttachment"
+  type="file"
+  accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/*"
+>
+<p>Allowed: PDF, JPG, JPEG, PNG and WebP. Maximum size: 10 MB.</p>
       <button type="submit">Publish Notice</button>
     </form>
     <p id="noticeMsg"></p>
