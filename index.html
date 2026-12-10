@@ -256,6 +256,44 @@
 </section>
 
 <section id="app" class="hidden"><h2>Library Dashboard</h2><p id="who"></p>
+ <section id="noticeBoardPanel" class="panel">
+  <h2>📢 Notice Board</h2>
+  <p>Latest announcements from RTMI-HRDC Library.</p>
+
+  <div id="noticeAdminForm" class="hidden">
+    <h3>Publish a New Notice</h3>
+
+    <form id="noticeForm">
+      <input id="noticeTitle" type="text"
+        placeholder="Notice title" required>
+
+      <select id="noticeType">
+        <option value="General">General</option>
+        <option value="Important">Important</option>
+        <option value="Event">Event</option>
+        <option value="Announcement">Announcement</option>
+      </select>
+
+      <textarea id="noticeMessage"
+        placeholder="Write your notice here..." required></textarea>
+
+      <label>
+        <input id="noticeImportant" type="checkbox">
+        Highlight as important
+      </label>
+
+      <label>Expiry date (optional)</label>
+      <input id="noticeExpiry" type="date">
+
+      <button type="submit">Publish Notice</button>
+    </form>
+    <p id="noticeMsg"></p>
+  </div>
+
+  <div id="noticeList">
+    <p>Loading notices...</p>
+  </div>
+</section>
  <section id="welcomeBanner">
   <span class="welcome-tag">ESTD. 2015</span>
   <h1>WELCOME TO</h1>
