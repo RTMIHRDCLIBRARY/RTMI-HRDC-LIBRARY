@@ -117,7 +117,7 @@ function escapeNoticeText(value){
   "'":"&#39;"
  })[ch]);
 }
-
+// Load notices with PDF and Picture attachments
 async function loadNotices(){
  const {data,error}=await sb.from("notices")
   .select("*")
@@ -137,20 +137,51 @@ async function loadNotices(){
   return;
  }
 
- $("noticeList").innerHTML=notices.map(n=>`
-  <article class="notice-item">
-   <h3>${escapeNoticeText(n.title)}</h3>
-   <small>${escapeNoticeText(n.notice_type)} •
-    ${new Date(n.published_at).toLocaleDateString()}</small>
-   ${n.is_important?'<p><strong>⭐ IMPORTANT NOTICE</strong></p>':""}
-   <p>${escapeNoticeText(n.message).replace(/\n/g,"<br>")}</p>
-   ${staff()?`
-    <button type="button" data-edit-notice="${n.id}">Edit</button>
-    <button type="button" data-delete-notice="${n.id}">Delete</button>
-   `:""}
-  </article>
- `).join("");
+ const cards=await Promise.all(notices.map(async n=>{
+  let attachmentHTML="";
+
+  if(n.attachment_path){
+   const {data:fileData,error:fileError}=await sb.storage
+    .from("notice-attachments")
+    .createSignedUrl(n.attachment_path,3600);
+
+   if(!fileError && fileData?.signedUrl){
+    const url=escapeNoticeText(fileData.signedUrl);
+    const name=escapeNoticeText(n.attachment_name||"Attachment");
+    const type=String(n.attachment_type||"").toLowerCase();
+
+    if(type==="application/pdf"){
+     attachmentHTML=`<p>📄 <a href="${url}" target="_blank" rel="noopener">View PDF: ${name}</a></p>`;
+    }else if(["image/jpeg","image/png","image/webp"].includes(type)){
+     attachmentHTML=`
+      <p><img src="${url}" alt="${name}"
+       style="max-width:100%;height:auto;border-radius:8px;"></p>
+      <p><a href="${url}" target="_blank" rel="noopener">View Picture</a></p>
+     `;
+    }
+   }else{
+    attachmentHTML="<p>Attachment could not be loaded.</p>";
+   }
+  }
+
+  return `
+   <article class="notice-item">
+    <h3>${escapeNoticeText(n.title)}</h3>
+    <small>${escapeNoticeText(n.notice_type)} • ${new Date(n.published_at).toLocaleDateString()}</small>
+    ${n.is_important?'<p><strong>⭐ IMPORTANT NOTICE</strong></p>':""}
+    <p>${escapeNoticeText(n.message).replace(/\n/g,"<br>")}</p>
+    ${attachmentHTML}
+    ${staff()?`
+     <button type="button" data-edit-notice="${n.id}">Edit</button>
+     <button type="button" data-delete-notice="${n.id}">Delete</button>
+    `:""}
+   </article>
+  `;
+ }));
+
+ $("noticeList").innerHTML=cards.join("");
 }
+
 
 // Publish notice with PDF or Picture attachment
 $("noticeForm").onsubmit=async e=>{
