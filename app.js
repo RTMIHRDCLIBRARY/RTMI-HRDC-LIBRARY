@@ -100,6 +100,7 @@ $("login").classList.add("hidden");;$("app").classList.remove("hidden");$("logou
  $("pendingApprovalsPanel").classList.toggle("hidden",!staff());
 if(staff())await loadPendingRegistrations();
 await loadBooks();
+ await loadNotices();
 if(staff()){
  await loadMembers();
  await loadDashboardStats();
