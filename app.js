@@ -178,7 +178,72 @@ $("noticeForm").onsubmit=async e=>{
  msg("noticeMsg","Notice published successfully!");
  await loadNotices();
 };
+// Publish notice with PDF or Picture attachment
+$("noticeForm").onsubmit=async e=>{
+ e.preventDefault();
 
+ if(!staff())return;
+
+ const file=$("noticeAttachment").files[0];
+ let attachmentPath=null;
+
+ if(file){
+  const allowedTypes=[
+   "application/pdf",
+   "image/jpeg",
+   "image/png",
+   "image/webp"
+  ];
+
+  if(!allowedTypes.includes(file.type)){
+   msg("noticeMsg","Only PDF, JPG, PNG and WebP files are allowed.",true);
+   return;
+  }
+
+  if(file.size>10*1024*1024){
+   msg("noticeMsg","File size must not exceed 10 MB.",true);
+   return;
+  }
+
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  attachmentPath=user.id+"/"+Date.now()+"-"+safeName;
+
+  const {error:uploadError}=await sb.storage
+   .from("notice-attachments")
+   .upload(attachmentPath,file);
+
+  if(uploadError){
+   msg("noticeMsg",uploadError.message,true);
+   return;
+  }
+ }
+
+ const record={
+  title:$("noticeTitle").value.trim(),
+  message:$("noticeMessage").value.trim(),
+  notice_type:$("noticeType").value,
+  is_important:$("noticeImportant").checked,
+  expiry_date:$("noticeExpiry").value||null,
+  created_by:user.id,
+  attachment_path:attachmentPath,
+  attachment_name:file?file.name:null,
+  attachment_type:file?file.type:null
+ };
+
+ const {error}=await sb.from("notices").insert(record);
+
+ if(error){
+  if(attachmentPath){
+   await sb.storage.from("notice-attachments").remove([attachmentPath]);
+  }
+  msg("noticeMsg",error.message,true);
+  return;
+ }
+
+ $("noticeForm").reset();
+ msg("noticeMsg","Notice published successfully!");
+ await loadNotices();
+};
 // Edit and delete notices
 $("noticeList").addEventListener("click",async e=>{
  const editId=e.target.dataset.editNotice;
