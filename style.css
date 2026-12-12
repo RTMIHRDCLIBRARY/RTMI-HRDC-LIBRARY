@@ -622,3 +622,29 @@ header #logout:hover {
   object-fit: contain;
   border-radius: 4px;
 }
+/* RTMI Library Header Logo */
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header .logo {
+  width: 65px;
+  height: 65px;
+  flex: 0 0 65px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+header .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+header #logout {
+  margin-left: auto;
+}
