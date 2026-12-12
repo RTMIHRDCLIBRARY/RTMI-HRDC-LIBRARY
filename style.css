@@ -664,31 +664,33 @@ footer {
     print-color-adjust: exact !important;
   }
 
-  .id-card-qr {
-    width: 20mm !important;
-    min-width: 20mm !important;
-    height: 28mm !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow: visible !important;
-  }
+  /* Smaller QR Code for ID Card Printing */
 
-  #idCardQR {
-    width: 20mm !important;
-    height: 20mm !important;
-    overflow: visible !important;
-    flex-shrink: 0 !important;
-  }
+.id-card-qr {
+  width: 17mm !important;
+  min-width: 17mm !important;
+  height: 22mm !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
 
-  #idCardQR canvas,
-  #idCardQR img {
-    display: block !important;
-    width: 20mm !important;
-    height: 20mm !important;
-    max-width: none !important;
-  }
+ #idCardQR {
+  width: 15mm !important;
+  height: 15mm !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+#idCardQR canvas,
+#idCardQR img {
+  display: block !important;
+  width: 15mm !important;
+  height: 15mm !important;
+  max-width: none !important;
+}
 
   #printIdCard {
     display: none !important;
