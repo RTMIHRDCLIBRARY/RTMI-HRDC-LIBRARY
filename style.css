@@ -648,3 +648,27 @@ header .logo img {
 header #logout {
   margin-left: auto;
 }
+/* Two RTMI Header Logos */
+.header-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-logos img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  display: block;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header #logout {
+  margin-left: auto;
+}
