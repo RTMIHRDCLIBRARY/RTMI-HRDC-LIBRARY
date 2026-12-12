@@ -603,8 +603,15 @@ header #logout:hover {
 }
 /* RTMI Main Office Logo */
 .dashboard-logo {
-  text-align: left;
-  margin: 15px auto 20px;
+  text-align: left !important;
+  margin: 15px 0 20px 0 !important;
+  width: 100%;
+}
+
+.dashboard-logo img {
+  display: block !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
 }
 
 .dashboard-logo img {
