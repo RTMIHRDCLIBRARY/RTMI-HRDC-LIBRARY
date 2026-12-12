@@ -648,21 +648,39 @@ header .logo img {
 header #logout {
   margin-left: auto;
 }
-/* Two RTMI Header Logos */
+/* RTMI-HRDC Two Header Logos */
 .header-logos {
-  display: flex;
+  display: flex !important;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .header-logos img {
-  width: 58px;
-  height: 58px;
-  object-fit: contain;
-  display: block;
+  width: 65px !important;
+  height: 65px !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 50%;
+  background: white;
 }
 
+header {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+
+header #logout {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .header-logos img {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
 header {
   display: flex;
   align-items: center;
