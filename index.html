@@ -287,11 +287,53 @@
   <button type="button" data-section="pendingApprovalsPanel" class="staff-menu hidden">✅ Pending Approvals</button>
 
 </nav>
- <section id="homeSection">
-<h2>Library Dashboard</h2>
+
+<section id="homeSection">
+  <h2>Library Dashboard</h2>
   <p id="who"></p>
- 
- 
+
+  <section id="welcomeBanner">
+    <span class="welcome-tag">ESTD. 2015</span>
+    <h1>WELCOME TO</h1>
+    <h2>RTMI-HRDC</h2>
+    <h3>DIGITAL LIBRARY</h3>
+    <p>Knowledge • Learning • Excellence</p>
+    <p>Your gateway to knowledge and learning. Explore books, discover resources and grow your knowledge.</p>
+  </section>
+
+  <div class="stats">
+    <b>Catalogue records: <span id="count">0</span></b>
+    <b>Role: <span id="role"></span></b>
+  </div>
+
+  <div id="statsPanel" class="stats hidden">
+    <div class="stat-card books-stat">
+      <h3>Total Books</h3>
+      <strong id="statBooks">0</strong>
+      <small>Library catalogue</small>
+    </div>
+
+    <div class="stat-card members-stat">
+      <h3>Total Members</h3>
+      <strong id="statMembers">0</strong>
+      <small>Registered members</small>
+    </div>
+
+    <div class="stat-card pending-stat">
+      <h3>Pending Approvals</h3>
+      <strong id="statPending">0</strong>
+      <small>Awaiting approval</small>
+    </div>
+
+    <div class="stat-card staff-stat">
+      <h3>Library Staff</h3>
+      <strong id="statStaff">0</strong>
+      <small>Admins and librarians</small>
+    </div>
+  </div>
+</section>
+
+<section id="noticeBoardPanel" class="panel">
   <h2>📢 Notice Board</h2>
   <p>Latest announcements from RTMI-HRDC Library.</p>
 
@@ -319,15 +361,16 @@
 
       <label>Expiry date (optional)</label>
       <input id="noticeExpiry" type="date">
-<label>Attach PDF or Picture (optional)</label>
-<input
-  id="noticeAttachment"
-  type="file"
-  accept=".pdf,.jpg,.jpeg,.png,.webp"
->
-<p>Allowed: PDF, JPG, JPEG, PNG and WebP. Maximum size: 10 MB.</p>
+
+      <label>Attach PDF or Picture (optional)</label>
+      <input id="noticeAttachment" type="file"
+        accept=".pdf,.jpg,.jpeg,.png,.webp">
+
+      <p>Allowed: PDF, JPG, JPEG, PNG and WebP. Maximum size: 10 MB.</p>
+
       <button type="submit">Publish Notice</button>
     </form>
+
     <p id="noticeMsg"></p>
   </div>
 
@@ -335,6 +378,7 @@
     <p>Loading notices...</p>
   </div>
 </section>
+
  <section id="welcomeBanner">
   <span class="welcome-tag">ESTD. 2015</span>
   <h1>WELCOME TO</h1>
