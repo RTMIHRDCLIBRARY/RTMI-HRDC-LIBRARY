@@ -83,7 +83,11 @@ $("idCardPhoto").style.display="block";
  };
 }
 }
-$("login").classList.add("hidden");;$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
+$("login").classList.add("hidden");
+$("app").classList.remove("hidden");
+$("logout").classList.remove("hidden");
+
+showDashboardSection("homeSection");
  $("who").textContent=(data.full_name||"Library user")+" • "+u.email;$("role").textContent=data.role||"member";
  $("staff").classList.toggle("hidden",!staff());
  $("noticeAdminForm").classList.toggle("hidden",!staff());
