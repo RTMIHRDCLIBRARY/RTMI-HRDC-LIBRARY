@@ -771,3 +771,52 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================
+   MODERN DASHBOARD NAVIGATION
+========================================= */
+
+.dashboard-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+  margin: 20px 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(40,50,25,0.08);
+}
+
+.dashboard-menu button {
+  flex: 1 1 180px;
+  min-height: 52px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #465126, #66733b);
+  color: white;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.dashboard-menu button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.dashboard-menu button.active {
+  background: #dce6c3;
+  color: #465126;
+  border: 2px solid #66733b;
+}
+
+@media (max-width: 600px) {
+  .dashboard-menu {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .dashboard-menu button {
+    flex: 1 1 100%;
+  }
+}
