@@ -99,8 +99,42 @@ if(staff()){
  await loadDashboardStats();
 }
 }
-// NOTICE BOARD
 
+// DASHBOARD SECTION NAVIGATION
+function showDashboardSection(sectionId){
+  const sectionIds = [
+    "homeSection",
+    "profilePanel",
+    "idCardPanel",
+    "cataloguePanel",
+    "noticeBoardPanel",
+    "staff",
+    "membersPanel",
+    "pendingApprovalsPanel"
+  ];
+
+  sectionIds.forEach(id=>{
+    $(id).classList.toggle("hidden", id !== sectionId);
+  });
+
+  document.querySelectorAll("#dashboardMenu button").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.dataset.section === sectionId
+    );
+  });
+}
+
+$("dashboardMenu").addEventListener("click", e=>{
+  const button = e.target.closest("button[data-section]");
+  if(!button) return;
+
+  if(button.classList.contains("staff-menu") && !staff()) return;
+
+  showDashboardSection(button.dataset.section);
+});
+
+// NOTICE BOARD
 function escapeNoticeText(value){
  return String(value??"").replace(/[&<>"']/g,ch=>({
   "&":"&amp;",
