@@ -63,14 +63,7 @@ if(typeof window.QRCode==="function"){
 }else{
  qrBox.textContent="QR code library not loaded.";
 }
-const cardPhoto=$("profilePhotoPreview");
 
-if(data.profile_photo_path && cardPhoto.src){
- $("idCardPhoto").src=cardPhoto.src;
- $("idCardPhoto").style.display="block";
-}else{
- $("idCardPhoto").style.display="none";
-}
 const photoPreview=$("profilePhotoPreview");
 photoPreview.style.display="none";
 
