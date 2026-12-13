@@ -29,7 +29,7 @@ $("registerPanel").classList.add("hidden");
 async function enter(u){
   user=u;
  const {data,error}=await sb.from("profiles")
- .select("full_name,role,member_code,program,account_status,phone,address,blood_group,profile_photo_path")
+ .select("full_name,role,member_code,program,session,account_status,phone,address,blood_group,profile_photo_path")
  .eq("id",u.id)
  .single();
  if(error||!data){msg("loginMsg","Profile not found. Ask the library administrator to check your profile.",true);return} 
