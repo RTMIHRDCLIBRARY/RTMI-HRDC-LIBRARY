@@ -77,7 +77,8 @@ if(data.profile_photo_path){
 }else if(photoData?.signedUrl){
  photoPreview.src=photoData.signedUrl;
  photoPreview.style.display="block";
-
+$("idCardPhoto").src=photoData.signedUrl;
+$("idCardPhoto").style.display="block";
  photoPreview.onerror=()=>{
   console.error("PHOTO IMAGE LOAD ERROR:",photoPreview.src);
  };
