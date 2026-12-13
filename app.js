@@ -442,7 +442,8 @@ function renderMembers(){
   edit.onclick=()=>editMember(m);
   td.append(edit);
 
-  if(m.role!=="admin"){
+ if(profile?.role==="admin" && m.role!=="admin" &&
+   (m.account_status==="approved" || m.account_status==="rejected")){
    const access=document.createElement("button");
    access.type="button";
    access.textContent=m.account_status==="approved"
