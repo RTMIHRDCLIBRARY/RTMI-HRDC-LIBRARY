@@ -112,6 +112,7 @@ function showDashboardSection(sectionId){
     "idCardPanel",
     "cataloguePanel",
     "noticeBoardPanel",
+   "galleryPanel",
     "staff",
     "membersPanel",
     "pendingApprovalsPanel"
