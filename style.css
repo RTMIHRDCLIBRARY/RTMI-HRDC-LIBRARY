@@ -45,3 +45,15 @@
 .photo-gallery img:hover {
   transform: scale(1.02);
 }
+/* RTMI-HRDC PERMANENT WEBSITE WALLPAPER */
+
+body {
+  background-image:
+    linear-gradient(rgba(245,246,239,0.78), rgba(245,246,239,0.78)),
+    url("./rtmi-building-wallpaper.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
