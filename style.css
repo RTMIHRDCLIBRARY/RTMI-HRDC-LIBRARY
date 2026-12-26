@@ -45,10 +45,13 @@ header {
 }
 
 .header-logos img {
-  width: 58px;
-  height: 58px;
+  width: 42px;
+  height: 42px;
+  max-width: 42px;
+  max-height: 42px;
   object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 header h1 {
