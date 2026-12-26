@@ -63,3 +63,12 @@ body {
   height: 42px;
   object-fit: contain;
 }
+/* FIX HEADER LOGO SIZE */
+header .header-logos img {
+  width: 42px !important;
+  height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
