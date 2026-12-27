@@ -98,6 +98,7 @@ showDashboardSection("homeSection");
 if(staff())await loadPendingRegistrations();
 await loadBooks();
  await loadNotices();
+ await loadGalleryPhotos();
 if(staff()){
  await loadMembers();
  await loadDashboardStats();
