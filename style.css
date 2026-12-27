@@ -786,3 +786,30 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
+
+/* RTMI-HRDC LOGIN AND LOGOUT BUTTON COLORS */
+
+button {
+  background: #66733b;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #465126;
+  color: white;
+}
+
+header #logout {
+  background: #465126;
+  color: white;
+}
+
+header #logout:hover {
+  background: #66733b;
+  color: white;
+}
