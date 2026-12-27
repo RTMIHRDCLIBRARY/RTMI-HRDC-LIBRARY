@@ -776,3 +776,13 @@ footer {
   }
 }
 
+/* RTMI-HRDC BUILDING WALLPAPER */
+body {
+  background-image:
+    linear-gradient(rgba(245,246,239,0.78), rgba(245,246,239,0.78)),
+    url("./wallpaper.jfif") !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
