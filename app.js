@@ -129,6 +129,57 @@ async function loadGalleryPhotos() {
     photo.src = data.publicUrl + "?t=" + Date.now();
   }
 }
+// GALLERY PHOTO UPLOAD
+
+for (let i = 1; i <= 4; i++) {
+  $("galleryUpload" + i).addEventListener("change", async function(e) {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!staff()) {
+      msg("galleryMsg" + i, "You are not allowed to upload.", true);
+      return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      msg("galleryMsg" + i, "Please select JPG, PNG or WebP.", true);
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      msg("galleryMsg" + i, "Photo size must be below 5 MB.", true);
+      e.target.value = "";
+      return;
+    }
+
+    msg("galleryMsg" + i, "Uploading...");
+
+    const path = "slot-" + i;
+
+    const { error } = await sb.storage
+      .from("gallery-photos")
+      .upload(path, file, {
+        upsert: true,
+        contentType: file.type
+      });
+
+    if (error) {
+      msg("galleryMsg" + i, error.message, true);
+    } else {
+      const { data } = sb.storage
+        .from("gallery-photos")
+        .getPublicUrl(path);
+
+      $("galleryPhoto" + i).src = data.publicUrl + "?t=" + Date.now();
+
+      msg("galleryMsg" + i, "Photo uploaded successfully!");
+    }
+
+    e.target.value = "";
+  });
+}
 // DASHBOARD SECTION NAVIGATION
 function showDashboardSection(sectionId){
   const sectionIds = [
