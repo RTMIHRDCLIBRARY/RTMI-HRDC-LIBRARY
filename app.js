@@ -103,7 +103,28 @@ if(staff()){
  await loadDashboardStats();
 }
 }
+// RTMI-HRDC PHOTO GALLERY
 
+async function loadGalleryPhotos() {
+  const bucket = sb.storage.from("gallery-photos");
+
+  for (let i = 1; i <= 4; i++) {
+    const path = "slot-" + i;
+    const { data } = bucket.getPublicUrl(path);
+
+    const photo = $("galleryPhoto" + i);
+
+    photo.onerror = () => {
+      photo.style.display = "none";
+    };
+
+    photo.onload = () => {
+      photo.style.display = "block";
+    };
+
+    photo.src = data.publicUrl + "?t=" + Date.now();
+  }
+}
 // DASHBOARD SECTION NAVIGATION
 function showDashboardSection(sectionId){
   const sectionIds = [
