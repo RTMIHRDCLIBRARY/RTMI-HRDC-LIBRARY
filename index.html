@@ -417,7 +417,62 @@
   </div>
 
 </div>
-<section id="noticeBoardPanel" class="panel">
+<section id="noticeBoardPanel" class="panel hidden">
+
+  <h3>📢 Notice Board</h3>
+  <p>Latest announcements and important notices.</p>
+
+  <div id="noticeAdminForm" class="hidden">
+    <form id="noticeForm" class="formgrid">
+
+      <div>
+        <label>Notice Title</label>
+        <input id="noticeTitle" required>
+      </div>
+
+      <div>
+        <label>Notice Type</label>
+        <select id="noticeType">
+          <option>General</option>
+          <option>Important</option>
+          <option>Event</option>
+          <option>Announcement</option>
+        </select>
+      </div>
+
+      <div class="wide">
+        <label>Notice Message</label>
+        <textarea id="noticeMessage" required></textarea>
+      </div>
+
+      <div>
+        <label>Expiry Date</label>
+        <input id="noticeExpiry" type="date">
+      </div>
+
+      <div>
+        <label>Attachment</label>
+        <input id="noticeAttachment" type="file"
+          accept="application/pdf,image/jpeg,image/png,image/webp">
+      </div>
+
+      <div class="wide">
+        <label>
+          <input id="noticeImportant" type="checkbox">
+          Mark as Important
+        </label>
+      </div>
+
+      <div class="wide">
+        <button type="submit">Publish Notice</button>
+        <p id="noticeMsg"></p>
+      </div>
+
+    </form>
+  </div>
+
+  <div id="noticeList"></div>
+
 </section>
 <section id="profilePanel" class="panel">
   <h3>My Profile</h3>
