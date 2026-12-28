@@ -592,6 +592,54 @@
     </table>
   </div>
 </section>
+ 
+<section id="digitalLibraryPanel" class="panel hidden">
+  <h3>📖 Digital Library</h3>
+  <p>Explore books, journals, research papers, literature and other learning materials.</p>
+
+  <div id="digitalCategoryList">
+    Loading categories...
+  </div>
+
+  <div id="digitalStaffTools" class="hidden">
+    <h3>Manage Categories</h3>
+    <form id="digitalCategoryForm">
+      <input id="digitalCategoryName" type="text"
+             placeholder="Enter new category name" required>
+      <button type="submit">Add Category</button>
+      <span id="digitalCategoryMsg"></span>
+    </form>
+
+    <h3>Upload Digital Material</h3>
+    <form id="digitalItemForm">
+      <label>Category</label>
+      <select id="digitalItemCategory" required>
+        <option value="">Select category</option>
+      </select>
+
+      <label>Title</label>
+      <input id="digitalItemTitle" required>
+
+      <label>Author</label>
+      <input id="digitalItemAuthor">
+
+      <label>Description</label>
+      <textarea id="digitalItemDescription"></textarea>
+
+      <label>PDF File</label>
+      <input id="digitalItemPdf" type="file"
+             accept="application/pdf" required>
+
+      <button type="submit">Upload Material</button>
+      <span id="digitalItemMsg"></span>
+    </form>
+  </div>
+
+  <div id="digitalItems">
+    Digital materials will appear here.
+  </div>
+</section>
+
 <section id="cataloguePanel" class="panel hidden"><div class="catalogue"><h3>Book Catalogue</h3><input id="search" placeholder="Search title, author, ISBN or accession"></div><div class="tablewrap"><table><thead><tr><th>Accession</th><th>Title / Author</th><th>DDC</th><th>Category</th><th>PDF</th><th id="actionHead" class="hidden">Action</th></tr></thead><tbody id="rows"></tbody></table></div><p id="catalogueMsg"></p></section></section></main><footer>East Shahi Eidgah, TB Gate, Sylhet</footer><script type="module" src="app.js"></script></body></html>
 
 
