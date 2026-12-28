@@ -181,6 +181,37 @@ for (let i = 1; i <= 4; i++) {
     e.target.value = "";
   });
 }
+// DIGITAL LIBRARY
+async function loadDigitalLibrary() {
+  const { data: categories, error } = await sb
+    .from("digital_library_categories")
+    .select("*")
+    .order("name");
+
+  if (error) {
+    $("digitalCategoryList").textContent = error.message;
+    return;
+  }
+
+  const categorySelect = $("digitalItemCategory");
+  categorySelect.innerHTML = '<option value="">Select category</option>';
+
+  (categories || []).forEach(category => {
+    categorySelect.add(new Option(category.name, category.id));
+  });
+
+  $("digitalCategoryList").innerHTML = categories.length
+    ? categories.map(category =>
+        `<button type="button" data-digital-category="${category.id}">
+          ${escapeNoticeText(category.name)}
+        </button>`
+      ).join(" ")
+    : "<p>No categories added yet.</p>";
+
+  $("digitalStaffTools").classList.toggle("hidden", !staff());
+
+  await loadDigitalItems();
+}
 // DASHBOARD SECTION NAVIGATION
 function showDashboardSection(sectionId){
   const sectionIds = [
