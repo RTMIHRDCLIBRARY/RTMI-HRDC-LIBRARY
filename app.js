@@ -187,6 +187,7 @@ function showDashboardSection(sectionId){
     "profilePanel",
     "idCardPanel",
     "cataloguePanel",
+   "digitalLibraryPanel",
     "noticeBoardPanel",
    "galleryPanel",
     "staff",
