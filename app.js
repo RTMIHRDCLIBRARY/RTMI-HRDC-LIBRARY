@@ -102,6 +102,7 @@ if(staff())await loadPendingRegistrations();
 await loadBooks();
  await loadNotices();
  await loadGalleryPhotos();
+ await loadDigitalLibrary();
 if(staff()){
  await loadMembers();
  await loadDashboardStats();
