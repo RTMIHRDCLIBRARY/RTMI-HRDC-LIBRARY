@@ -103,6 +103,46 @@ await loadBooks();
  await loadNotices();
  await loadGalleryPhotos();
  await loadDigitalLibrary();
+ 
+async function loadDigitalItems() {
+  const { data: items, error } = await sb
+    .from("digital_library_items")
+    .select("*, digital_library_categories(name)")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("digitalItems").textContent = error.message;
+    return;
+  }
+
+  if (!items || items.length === 0) {
+    $("digitalItems").innerHTML = "<p>No digital materials available yet.</p>";
+    return;
+  }
+
+  const cards = await Promise.all(items.map(async item => {
+    const { data: file, error: fileError } = await sb.storage
+      .from("digital-library-pdfs")
+      .createSignedUrl(item.file_path, 3600);
+
+    const category = item.digital_library_categories?.name || "Uncategorized";
+
+    return `
+      <article class="digital-item">
+        <h3>${escapeNoticeText(item.title)}</h3>
+        <p>Category: ${escapeNoticeText(category)}</p>
+        <p>Author: ${escapeNoticeText(item.author || "Not specified")}</p>
+        <p>${escapeNoticeText(item.description || "")}</p>
+        ${!fileError && file?.signedUrl
+          ? `<a href="${escapeNoticeText(file.signedUrl)}" target="_blank" rel="noopener">📖 Read PDF</a>`
+          : "<p>PDF unavailable.</p>"}
+      </article>
+    `;
+  }));
+
+  $("digitalItems").innerHTML = cards.join("");
+}
+
 if(staff()){
  await loadMembers();
  await loadDashboardStats();
