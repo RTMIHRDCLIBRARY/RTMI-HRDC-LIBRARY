@@ -111,7 +111,7 @@ if(staff()){
  await loadDashboardStats();
 }
 } 
-async function loadDigitalItems() {
+async function loadDigitalItems(categoryId = null) {
   const { data: items, error } = await sb
     .from("digital_library_items")
     .select("*, digital_library_categories(name)")
