@@ -339,18 +339,86 @@ async function loadDigitalLibrary() {
     categorySelect.add(new Option(category.name, category.id));
   });
 
-  $("digitalCategoryList").innerHTML = categories.length
-    ? categories.map(category =>
-        `<button type="button" data-digital-category="${category.id}">
-          ${escapeNoticeText(category.name)}
-        </button>`
-      ).join(" ")
-    : "<p>No categories added yet.</p>";
-$("digitalCategoryList").onclick = async e => {
-  const button = e.target.closest("[data-digital-category]");
-  if (!button) return;
+ const isAdmin = profile?.role === "admin";
 
-  await loadDigitalItems(button.dataset.digitalCategory);
+$("digitalCategoryList").innerHTML = categories.length
+  ? categories.map(category => `
+      <div class="digital-category">
+        <button type="button"
+          data-digital-category="${category.id}">
+          ${escapeNoticeText(category.name)}
+        </button>
+
+        ${isAdmin ? `
+          <button type="button"
+            data-edit-category="${category.id}">
+            Edit
+          </button>
+
+          <button type="button"
+            data-delete-category="${category.id}">
+            Delete
+          </button>
+        ` : ""}
+      </div>
+    `).join("")
+  : "<p>No categories added yet.</p>";
+
+$("digitalCategoryList").onclick = async e => {
+  const editButton = e.target.closest("[data-edit-category]");
+  const deleteButton = e.target.closest("[data-delete-category]");
+  const categoryButton = e.target.closest("[data-digital-category]");
+
+  if (editButton || deleteButton) {
+    if (profile?.role !== "admin") return;
+  }
+
+  if (editButton) {
+    const category = categories.find(
+      c => c.id === editButton.dataset.editCategory
+    );
+
+    const newName = prompt("Enter new category name:", category.name);
+
+    if (!newName || !newName.trim()) return;
+
+    const { error } = await sb
+      .from("digital_library_categories")
+      .update({ name: newName.trim() })
+      .eq("id", category.id);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    await loadDigitalLibrary();
+    return;
+  }
+
+  if (deleteButton) {
+    const id = deleteButton.dataset.deleteCategory;
+
+    if (!confirm("Are you sure you want to delete this category?")) return;
+
+    const { error } = await sb
+      .from("digital_library_categories")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert("Category deleted successfully!");
+    await loadDigitalLibrary();
+    return;
+  }
+
+  if (categoryButton) {
+    await loadDigitalItems(categoryButton.dataset.digitalCategory);
+  }
 };
   $("digitalStaffTools").classList.toggle("hidden", !staff());
 
