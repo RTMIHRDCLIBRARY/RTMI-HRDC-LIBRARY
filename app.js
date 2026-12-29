@@ -104,6 +104,13 @@ await loadBooks();
  await loadGalleryPhotos();
  await loadDigitalLibrary();
  
+
+
+if(staff()){
+ await loadMembers();
+ await loadDashboardStats();
+}
+} 
 async function loadDigitalItems() {
   const { data: items, error } = await sb
     .from("digital_library_items")
@@ -142,13 +149,6 @@ async function loadDigitalItems() {
 
   $("digitalItems").innerHTML = cards.join("");
 }
-
-if(staff()){
- await loadMembers();
- await loadDashboardStats();
-}
-} 
-
 // ADD DIGITAL LIBRARY CATEGORY
 $("digitalCategoryForm").onsubmit = async e => {
   e.preventDefault();
