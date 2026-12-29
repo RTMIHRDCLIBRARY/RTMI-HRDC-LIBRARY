@@ -147,7 +147,100 @@ if(staff()){
  await loadMembers();
  await loadDashboardStats();
 }
-}
+} 
+
+// ADD DIGITAL LIBRARY CATEGORY
+$("digitalCategoryForm").onsubmit = async e => {
+  e.preventDefault();
+
+  if (!staff()) return;
+
+  const name = $("digitalCategoryName").value.trim();
+
+  if (!name) return;
+
+  msg("digitalCategoryMsg", "Saving category...");
+
+  const { error } = await sb
+    .from("digital_library_categories")
+    .insert({ name });
+
+  if (error) {
+    msg("digitalCategoryMsg", error.message, true);
+    return;
+  }
+
+  $("digitalCategoryForm").reset();
+  msg("digitalCategoryMsg", "Category added successfully!");
+  await loadDigitalLibrary();
+};
+
+// UPLOAD DIGITAL LIBRARY PDF
+$("digitalItemForm").onsubmit = async e => {
+  e.preventDefault();
+
+  if (!staff()) return;
+
+  const categoryId = $("digitalItemCategory").value;
+  const title = $("digitalItemTitle").value.trim();
+  const author = $("digitalItemAuthor").value.trim();
+  const description = $("digitalItemDescription").value.trim();
+  const file = $("digitalItemPdf").files[0];
+
+  if (!categoryId || !title || !file) {
+    msg("digitalItemMsg", "Please select a category, enter a title and select a PDF.", true);
+    return;
+  }
+
+  if (file.type !== "application/pdf") {
+    msg("digitalItemMsg", "Please select a PDF file.", true);
+    return;
+  }
+
+  if (file.size > 20 * 1024 * 1024) {
+    msg("digitalItemMsg", "PDF must be smaller than 20 MB.", true);
+    return;
+  }
+
+  msg("digitalItemMsg", "Uploading PDF...");
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = user.id + "/" + Date.now() + "-" + safeName;
+
+  const { error: uploadError } = await sb.storage
+    .from("digital-library-pdfs")
+    .upload(filePath, file, {
+      contentType: "application/pdf"
+    });
+
+  if (uploadError) {
+    msg("digitalItemMsg", uploadError.message, true);
+    return;
+  }
+
+  const { error: insertError } = await sb
+    .from("digital_library_items")
+    .insert({
+      category_id: categoryId,
+      title,
+      author: author || null,
+      description: description || null,
+      file_path: filePath,
+      file_name: file.name,
+      created_by: user.id
+    });
+
+  if (insertError) {
+    await sb.storage.from("digital-library-pdfs").remove([filePath]);
+    msg("digitalItemMsg", insertError.message, true);
+    return;
+  }
+
+  $("digitalItemForm").reset();
+  msg("digitalItemMsg", "PDF uploaded successfully!");
+  await loadDigitalItems();
+};
+
 // RTMI-HRDC PHOTO GALLERY
 
 async function loadGalleryPhotos() {
