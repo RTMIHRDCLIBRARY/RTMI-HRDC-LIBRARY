@@ -340,7 +340,12 @@ async function loadDigitalLibrary() {
         </button>`
       ).join(" ")
     : "<p>No categories added yet.</p>";
+$("digitalCategoryList").onclick = async e => {
+  const button = e.target.closest("[data-digital-category]");
+  if (!button) return;
 
+  await loadDigitalItems(button.dataset.digitalCategory);
+};
   $("digitalStaffTools").classList.toggle("hidden", !staff());
 
   await loadDigitalItems();
