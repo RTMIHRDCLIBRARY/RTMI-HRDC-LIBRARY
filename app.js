@@ -112,10 +112,16 @@ if(staff()){
 }
 } 
 async function loadDigitalItems(categoryId = null) {
-  const { data: items, error } = await sb
-    .from("digital_library_items")
-    .select("*, digital_library_categories(name)")
-    .order("created_at", { ascending: false });
+  let query = sb
+  .from("digital_library_items")
+  .select("*, digital_library_categories(name)")
+  .order("created_at", { ascending: false });
+
+if (categoryId) {
+  query = query.eq("category_id", categoryId);
+}
+
+const { data: items, error } = await query;
 
   if (error) {
     $("digitalItems").textContent = error.message;
