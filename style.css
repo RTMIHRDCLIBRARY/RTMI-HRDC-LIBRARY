@@ -26,14 +26,14 @@ body {
 ========================================= */
 
 header {
-  background: linear-gradient(135deg, #465126, #66733b);
+  background: linear-gradient(135deg, #111111, #292929);
   color: white;
   padding: 20px 28px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-  border-bottom: 4px solid #9ba66a;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.20);
+  border-bottom: 4px solid #777777;
 }
 
 .header-logos {
@@ -61,15 +61,15 @@ header h1 {
 }
 
 header small {
-  color: #e5ebd4;
+  color: #cccccc;
   font-size: 13px;
   letter-spacing: 0.5px;
 }
 
 header #logout {
   margin-left: auto;
-  background: white;
-  color: var(--dark);
+  background: #eeeeee;
+  color: #171717;
   border: none;
   border-radius: 7px;
   padding: 10px 18px;
@@ -78,7 +78,61 @@ header #logout {
 }
 
 header #logout:hover {
-  background: #e8eedb;
+  background: #cccccc;
+}header {
+  background: linear-gradient(135deg, #111111, #292929);
+  color: white;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.20);
+  border-bottom: 4px solid #777777;
+}
+
+.header-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-logos img {
+  width: 42px;
+  height: 42px;
+  max-width: 42px;
+  max-height: 42px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+header h1 {
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+header small {
+  color: #cccccc;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+header #logout {
+  margin-left: auto;
+  background: #eeeeee;
+  color: #171717;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+header #logout:hover {
+  background: #cccccc;
 }
 
 /* =========================================
