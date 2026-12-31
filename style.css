@@ -942,3 +942,20 @@ header #logout:hover {
     grid-template-columns: 1fr;
   }
 }
+/* ORANGE DASHBOARD MENU BUTTONS */
+
+#dashboardMenu button {
+  background: #E88727;
+  color: #FFFFFF;
+  border: 1px solid #D4771D;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: bold;
+  transition: 0.25s ease;
+}
+
+#dashboardMenu button:hover {
+  background: #D9DDE2;
+  color: #292D32;
+  border-color: #BFC3C8;
+}
