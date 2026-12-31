@@ -494,13 +494,13 @@ a {
 ========================================= */
 
 #who {
-  color: #465126;
+  color: #292929;
   font-weight: 700;
   font-size: 16px;
-  background: #e8eedb;
+  background: #e5e5e5;
   padding: 12px 16px;
   border-radius: 8px;
-  border-left: 4px solid #66733b;
+  border-left: 4px solid #555555;
 }
 
 /* =========================================
@@ -508,19 +508,19 @@ a {
 ========================================= */
 
 #welcomeBanner {
-  background: linear-gradient(135deg, #465126, #66733b);
+  background: linear-gradient(135deg, #555555, #888888);
   color: white;
   padding: 30px;
   margin: 20px 0;
   border-radius: 16px;
-  border-left: 7px solid #b6c18a;
-  box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+  border-left: 7px solid #333333;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.15);
 }
 
 #welcomeBanner .welcome-tag {
   display: inline-block;
-  background: #e8eedb;
-  color: #465126;
+  background: #eeeeee;
+  color: #292929;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -530,7 +530,7 @@ a {
 #welcomeBanner h1 {
   font-size: 18px;
   margin: 18px 0 5px;
-  color: #e5ebd4;
+  color: #eeeeee;
 }
 
 #welcomeBanner h2 {
@@ -542,7 +542,7 @@ a {
 #welcomeBanner h3 {
   font-size: 23px;
   margin: 5px 0 12px;
-  color: #dce6c3;
+  color: #f0f0f0;
 }
 
 #welcomeBanner p {
@@ -550,7 +550,6 @@ a {
   line-height: 1.6;
   margin: 8px 0;
 }
-
 /* =========================================
    NOTICE BOARD
 ========================================= */
