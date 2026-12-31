@@ -5,12 +5,11 @@ Style css
 ========================================= */
 
 :root {
-  --olive: #66733b;
-  --dark: #465126;
-  --paper: #f5f6ef;
-  --line: #dce1d1;
+  --olive: #252525;
+  --dark: #111111;
+  --paper: #f2f2f2;
+  --line: #d6d6d6;
 }
-
 * {
   box-sizing: border-box;
 }
