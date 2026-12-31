@@ -508,7 +508,7 @@ a {
 ========================================= */
 
 #welcomeBanner {
-  background: linear-gradient(135deg, #555555, #888888);
+ background: linear-gradient(135deg, #20252b, #454d57, #69727d);
   color: white;
   padding: 30px;
   margin: 20px 0;
